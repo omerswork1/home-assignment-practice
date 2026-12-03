@@ -1,0 +1,19 @@
+// Job DSL seed script: creates the pipeline jobs from this repository
+def repo = 'https://github.com/omerswork1/home-assignment-practice.git'
+
+// job name : folder that holds its Jenkinsfile
+['flask-app': 'app', 'nginx-proxy': 'nginx', 'integration-test': 'e2e'].each { name, folder ->
+    pipelineJob(name) {
+        definition {
+            cpsScm {
+                scm {
+                    git {
+                        remote { url(repo) }
+                        branch('main')
+                    }
+                }
+                scriptPath("${folder}/Jenkinsfile")
+            }
+        }
+    }
+}
